@@ -3,13 +3,22 @@
 var rabbitmq = require('../config/rabbitmq');
 var transporter = require('../config/mailer');
 var moment = require('moment');
+var url = require('url');
+var querystring = require('querystring');
 var logger = require('../config/logger');
 
 var sentNotifications = [];
 
+function buildCallbackUrl(orderId, status) {
+  var base = url.parse(process.env.CALLBACK_URL || 'http://localhost:3082/api/orders/callback');
+  base.search = querystring.stringify({ orderId: orderId, status: status });
+  return url.format(base);
+}
+
 function handleOrderCreated(event) {
   var timestamp = moment().format('YYYY-MM-DD HH:mm:ss');
-  logger.info('Sending notification for order: ' + event.orderId);
+  var callbackUrl = buildCallbackUrl(event.orderId, 'NOTIFIED');
+  logger.info('Sending notification for order: ' + event.orderId + ', callback: ' + callbackUrl);
 
   var mailOptions = {
     from: 'noreply@ecom.example.com',
@@ -44,7 +53,8 @@ function startListening() {
 
     channel.consume(rabbitmq.QUEUE_NAME, function(msg) {
       if (msg) {
-        var event = JSON.parse(msg.content.toString());
+        var msgBuffer = new Buffer(msg.content, 'utf8');
+        var event = JSON.parse(msgBuffer.toString());
         handleOrderCreated(event);
         channel.ack(msg);
       }
