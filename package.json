@@ -1,0 +1,33 @@
+{
+  "name": "example-ecom-notification-service",
+  "version": "0.1.0",
+  "description": "Notification service - listens to order events and sends email notifications",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "NODE_ENV=test nyc mocha --recursive test/**/*.test.js",
+    "lint": "eslint src/ test/"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "@example-ecom/common": "file:../example-ecom-common-node",
+    "express": "4.17.3",
+    "body-parser": "1.20.2",
+    "helmet": "4.6.0",
+    "cors": "2.8.5",
+    "morgan": "1.10.0",
+    "winston": "2.4.7",
+    "amqplib": "0.5.6",
+    "nodemailer": "4.7.0",
+    "moment": "2.29.4",
+    "dotenv": "16.3.1"
+  },
+  "devDependencies": {
+    "mocha": "9.2.2",
+    "chai": "4.3.7",
+    "chai-http": "4.3.0",
+    "sinon": "14.0.2",
+    "eslint": "7.32.0",
+    "nyc": "15.1.0"
+  }
+}

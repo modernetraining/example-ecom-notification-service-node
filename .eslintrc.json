@@ -1,0 +1,9 @@
+{
+  "env": { "node": true, "mocha": true },
+  "extends": "eslint:recommended",
+  "parserOptions": { "ecmaVersion": 2015 },
+  "rules": {
+    "no-console": "warn", "semi": ["error", "always"], "quotes": ["error", "single"],
+    "no-var": "off", "prefer-const": "off", "prefer-arrow-callback": "off", "object-shorthand": "off"
+  }
+}
